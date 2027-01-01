@@ -1,0 +1,30 @@
+{
+  "format": "mooncfd-independent-multiblock-run-v1",
+  "cgns": {"coordinate_check": "periodic"},
+  "dt": 5e-4,
+  "mode": "transient",
+  "time_method": "SSPRK3",
+  "physics": {
+    "gamma": 1.4,
+    "mach": 2.0,
+    "reynolds": 1e5,
+    "prandtl": 0.72,
+    "reference_temperature": 300.0
+  },
+  "schemes": {
+    "inviscid": "WENO5",
+    "viscous": "CD8",
+    "characteristic": true
+  },
+  "flux": "SW",
+  "epsilon": 0.0,
+  "viscous": true,
+  "boundary_mapping": {
+    "inlet_farfield": {"type": "characteristic_farfield", "parameters": {"state": [1.0, 1.0, 0.0, 0.0, 1.0]}},
+    "preplate_symmetry": {"type": "symmetry"},
+    "wall": {"type": "wall"},
+    "jet": {"type": "supersonic_inlet", "parameters": {"state": [0.7, 0.0, 0.8, 0.0, 1.0]}},
+    "top_farfield": {"type": "characteristic_farfield", "parameters": {"state": [1.0, 1.0, 0.0, 0.0, 1.0]}},
+    "outlet": {"type": "extrapolation"}
+  }
+}

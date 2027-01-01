@@ -1,0 +1,9 @@
+# 开发与验证用的版本：Python 3.12、jax / jaxlib 0.12.2、numpy 2.6、scipy 1.18
+jax==0.12.2
+jaxlib==0.12.2
+numpy>=2.2,<3
+scipy>=1.15
+filelock
+# 可选：只有读 CGNS 网格才需要
+# h5py>=3.10
+# Linux + NVIDIA 显卡：上面两行 jax 装的是 CPU 版，改用 pip install "jax[cuda12]==0.12.2"
